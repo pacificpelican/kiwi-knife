@@ -6,8 +6,6 @@
 
 *by [Dan McKeown & pacificIO](https://pacificio.com) copyright 2019 Licensed under ISC Liceense*
 
-*based on 
-
 ----
 
 ## QuickStart
