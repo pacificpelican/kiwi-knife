@@ -72,7 +72,7 @@ export default class Revenant extends Component {
       locator: Math.floor(Math.random() * locatorScale + 1)
     }); //  0 value
 
-    saveobjecttodatabaseshallow([{...dataObj}], 'notes', 'spiraldb');
+    saveobjecttodatabaseshallow([{...dataObj}], 'expenses', 'seisdb');
 
     // let dest =
     //   "/api/1/addexpense/amount/" +
