@@ -16,6 +16,10 @@ import eqSet from "./eqset";
 
 import reloadOnce from "./reloadOnce";
 
+import runDBlookup from "./rundblookup";
+
+import noTrueArraysman from "./notruearraysman";
+
 const loki = require("lokijs");
 const convertObj = require("object-array-converter");
 
@@ -90,7 +94,10 @@ class Desk extends Component {
   }
 
   handleLookupButton(event) {
-    let cont = this.runDBlookup(this.state.userObjectAsk, this.state.userDBrequest);
+    let cont = runDBlookup(this.state.userObjectAsk, this.state.userDBrequest);
+    const retCont = noTrueArraysman(cont);
+    console.log(retCont);
+  //  this.setState({dbdataArr: noTrueArraysman(cont)});
   }
 
   forEachDb(objArr) {

@@ -6,6 +6,7 @@ import Objectbrowser from "./Objectbrowser";
 import Spiral from "./Spiral";
 import Desk from "./Desk";
 import Spiralviewer from "./Spiralviewer";
+import Createform from "./Expenseform";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Tab>Spiral</Tab>
           <Tab>Desk</Tab>
           <Tab>Spiralviewer</Tab>
+          <Tab>Create</Tab>
         </TabList>
 
         <TabPanels>
@@ -31,6 +33,9 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Spiralviewer />
+          </TabPanel>
+          <TabPanel>
+            <Createform />
           </TabPanel>
         </TabPanels>
       </Tabs>

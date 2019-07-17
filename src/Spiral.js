@@ -31,6 +31,11 @@ export default class Spiral extends Component {
     console.log("new data to be written");
     console.log(newdata);
 
+    console.log("to Type:");
+    console.log(objectTo);
+
+    console.log("to DB:");
+    console.log(db);
 
     const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
       env: 'BROWSER'
