@@ -16,8 +16,8 @@ function App() {
       <Tabs>
         <TabList id="toplist">
           <Tab>Objectbrowser</Tab>
-          <Tab>Spiral</Tab>
           <Tab>Desk</Tab>
+          <Tab>Spiral</Tab>
           <Tab>Spiralviewer</Tab>
           <Tab>Expense 🖊️</Tab>
           <Tab>Expenses 📊</Tab>
@@ -28,10 +28,10 @@ function App() {
             <Objectbrowser />
           </TabPanel>
           <TabPanel>
-            <Spiral />
+            <Desk />
           </TabPanel>
           <TabPanel>
-            <Desk />
+            <Spiral />
           </TabPanel>
           <TabPanel>
             <Spiralviewer />

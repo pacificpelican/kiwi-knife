@@ -4,6 +4,7 @@
 import React, { Component } from "react";
 import Headernav from "./Headernav";
 
+import saveObjectToDatabase from "./saveobjecttodatabaseshallow";
 const loki = require("lokijs");
 const locatorScale = 10000000;
 
@@ -20,12 +21,12 @@ export default class Spiral extends Component {
   }
   saveNoteToDB(note) {
     let noteObj = Object.assign({}, {note: note, savedAt: Date.now()});
-    this.saveObjectToDatabase(noteObj);
+    saveObjectToDatabase(noteObj);
   }
   saveObjectToDatabase = (
     newdata = "{data: 'none', savedAt: 'null'}",
     objectTo = "notes",
-    db = "spiraldb"
+    db = "accountsdb"
   ) => {
 
     console.log("new data to be written");
