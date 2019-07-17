@@ -9,6 +9,8 @@ import Errorboundary from "./Errorboundary";
 
 import reloadOnce from "./reloadOnce";
 
+import saveObjectToDatabase from "./saveobjecttodatabaseshallow";
+
 const loki = require("lokijs");
 const locatorScale = 10000000;
 
@@ -40,7 +42,8 @@ class Objectbrowser extends Component {
 
     filteredObject = this.state.dbdataArr;
     console.log(filteredObject.toString());
-    this.saveObjectToDatabase(filteredObject, this.state.userObjectAsk, this.state.dbName);
+    const fObj = JSON.parse(filteredObject);
+    saveObjectToDatabase(fObj, this.state.userObjectAsk, this.state.dbName);
   };
 
   saveObjectToDatabase = (

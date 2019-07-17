@@ -97,7 +97,7 @@ class Desk extends Component {
     let cont = runDBlookup(this.state.userObjectAsk, this.state.userDBrequest);
     const retCont = noTrueArraysman(cont);
     console.log(retCont);
-  //  this.setState({dbdataArr: noTrueArraysman(cont)});
+    this.setState({dbdataArr: noTrueArraysman(retCont)});
   }
 
   forEachDb(objArr) {
