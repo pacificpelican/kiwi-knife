@@ -70,9 +70,9 @@ export default class Revenant extends Component {
       org: this.state.org,
       accountspayableid: this.state.ar,
       locator: Math.floor(Math.random() * locatorScale + 1)
-    });
+    }); //  0 value
 
-    saveobjecttodatabaseshallow(dataObj, 'notes', 'spiraldb');
+    saveobjecttodatabaseshallow([{...dataObj}], 'notes', 'spiraldb');
 
     // let dest =
     //   "/api/1/addexpense/amount/" +

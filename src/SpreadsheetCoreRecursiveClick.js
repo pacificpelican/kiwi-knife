@@ -17,11 +17,19 @@ class SpreadsheetCoreRecursiveClick extends Component {
     let theStore = this.props.store;
     let theTable = this.props.table;
 
-    var g;
-    if (this.props.spreadsheetdata[0] !== undefined) {
-      g = [{}, ...this.props.spreadsheetdata];
-    } else {
-      g = [this.props.spreadsheetdata];
+    console.log("this.props.spreadsheetdata");
+    console.log(this.props.spreadsheetdata);
+
+    var g = [{}];
+    if (this.props.spreadsheetdata === null) {
+      //  do nothing
+    }
+    else {
+      if (this.props.spreadsheetdata[0] !== undefined) {
+        g = [{}, ...this.props.spreadsheetdata];
+      } else {
+        g = [this.props.spreadsheetdata];
+      }
     }
 
     return (
