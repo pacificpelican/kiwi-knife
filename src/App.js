@@ -8,6 +8,8 @@ import Desk from "./Desk";
 import Spiralviewer from "./Spiralviewer";
 import Createform from "./Expenseform";
 import Expenses from "./Expensechart";
+import Revenueform from "./Revenueform";
+import Revenuechart from "./Revenuechart";
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
           <Tab>Spiralviewer</Tab>
           <Tab>Expense 🖊️</Tab>
           <Tab>Expenses 📊</Tab>
+          <Tab>Revenue 🖊️</Tab>
+          <Tab>Revenues 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -41,6 +45,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Expenses />
+          </TabPanel>
+          <TabPanel>
+            <Revenueform />
+          </TabPanel>
+          <TabPanel>
+            <Revenuechart />
           </TabPanel>
         </TabPanels>
       </Tabs>
