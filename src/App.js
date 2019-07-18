@@ -10,6 +10,8 @@ import Createform from "./Expenseform";
 import Expenses from "./Expensechart";
 import Revenueform from "./Revenueform";
 import Revenuechart from "./Revenuechart";
+import Clientsform from "./Clientsform";
+import Clientschart from "./Clientschart";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
           <Tab>Expenses 📊</Tab>
           <Tab>Revenue 🖊️</Tab>
           <Tab>Revenues 📊</Tab>
+          <Tab>Clients 🖊️</Tab>
+          <Tab>Clients 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -51,6 +55,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Revenuechart />
+          </TabPanel>
+          <TabPanel>
+            <Clientsform />
+          </TabPanel>
+          <TabPanel>
+            <Clientschart />
           </TabPanel>
         </TabPanels>
       </Tabs>
