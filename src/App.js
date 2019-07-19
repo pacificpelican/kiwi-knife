@@ -26,6 +26,8 @@ import Accountspayableform from "./Accountspayableform";
 import Accountspayablechart from "./Accountspayablechart";
 import Milesform from "./Carform";
 import Mileschart from "./Mileschart";
+import Accountsreceivableform from "./Accountsreceivableform";
+import Accountsreceivablechart from "./Accountsreceivablechart";
 
 function App() {
   return (
@@ -57,6 +59,8 @@ function App() {
           <Tab>A/P 📊</Tab>
           <Tab>Miles 🖊️</Tab>
           <Tab>Miles 📊</Tab>
+          <Tab>A/R 🖊️</Tab>
+          <Tab>A/R 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -131,6 +135,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Mileschart />
+          </TabPanel>
+          <TabPanel>
+            <Accountsreceivableform />
+          </TabPanel>
+          <TabPanel>
+            <Accountsreceivablechart />
           </TabPanel>
         </TabPanels>
       </Tabs>
