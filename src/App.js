@@ -14,6 +14,8 @@ import Clientsform from "./Clientsform";
 import Clientschart from "./Clientschart";
 import Prospectsform from "./Prospectsform";
 import Prospectschart from "./Prospectschart";
+import Pitchform from "./Pitchesform";
+import Pitchchart from "./Pitcheschart";
 
 function App() {
   return (
@@ -33,6 +35,8 @@ function App() {
           <Tab>Clients 📊</Tab>
           <Tab>Prospects 🖊️</Tab>
           <Tab>Prospects 📊</Tab>
+          <Tab>Pitches 🖊️</Tab>
+          <Tab>Pitches 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -71,6 +75,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Prospectschart />
+          </TabPanel>
+          <TabPanel>
+            <Pitchform />
+          </TabPanel>
+          <TabPanel>
+            <Pitchchart />
           </TabPanel>
         </TabPanels>
       </Tabs>
