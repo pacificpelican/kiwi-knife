@@ -17,7 +17,7 @@ export default class Textframe extends Component {
     return (
       <div id="ladder">
         <ul className="ladder-content">
-          <li><p id="sym">🍎🚜</p></li>
+          <li><p id="sym">🥝🔪</p></li>
           <li id="homelink"><Homelink /></li>
           <li id="file-link"><a onClick={this.reloadOnce} href="#">Refresh()</a></li>
           <li id="file-link"><Link href="/Simplewrite"><a>Create</a></Link></li>

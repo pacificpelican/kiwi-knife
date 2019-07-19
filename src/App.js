@@ -28,6 +28,8 @@ import Milesform from "./Carform";
 import Mileschart from "./Mileschart";
 import Accountsreceivableform from "./Accountsreceivableform";
 import Accountsreceivablechart from "./Accountsreceivablechart";
+import Invoiceform from "./Invoiceform";
+import Invoicechart from "./Invoicechart";
 
 function App() {
   return (
@@ -61,6 +63,8 @@ function App() {
           <Tab>Miles 📊</Tab>
           <Tab>A/R 🖊️</Tab>
           <Tab>A/R 📊</Tab>
+          <Tab>Invoices 🖊️</Tab>
+          <Tab>Invoices 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -141,6 +145,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Accountsreceivablechart />
+          </TabPanel>
+          <TabPanel>
+            <Invoiceform />
+          </TabPanel>
+          <TabPanel>
+            <Invoicechart />
           </TabPanel>
         </TabPanels>
       </Tabs>
