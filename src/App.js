@@ -20,6 +20,10 @@ import Interactionsform from "./Interactionsform";
 import Interactionschart from "./Interactionschart";
 import Timeform from "./Timeform";
 import Timechart from "./Timechart";
+import Taxform from "./Taxesform";
+import Taxchart from "./Taxeschart";
+import Accountspayableform from "./Accountspayableform";
+import Accountspayablechart from "./Accountspayablechart";
 
 function App() {
   return (
@@ -45,6 +49,10 @@ function App() {
           <Tab>Interactions 📊</Tab>
           <Tab>Timesheet 🖊️</Tab>
           <Tab>Timesheet 📊</Tab>
+          <Tab>Tax 🖊️</Tab>
+          <Tab>Tax 📊</Tab>
+          <Tab>A/P 🖊️</Tab>
+          <Tab>A/P 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -101,6 +109,18 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Timechart />
+          </TabPanel>
+          <TabPanel>
+            <Taxform />
+          </TabPanel>
+          <TabPanel>
+            <Taxchart />
+          </TabPanel>
+          <TabPanel>
+            <Accountspayableform />
+          </TabPanel>
+          <TabPanel>
+            <Accountspayablechart />
           </TabPanel>
         </TabPanels>
       </Tabs>
