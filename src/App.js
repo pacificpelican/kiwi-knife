@@ -18,6 +18,8 @@ import Pitchform from "./Pitchesform";
 import Pitchchart from "./Pitcheschart";
 import Interactionsform from "./Interactionsform";
 import Interactionschart from "./Interactionschart";
+import Timeform from "./Timeform";
+import Timechart from "./Timechart";
 
 function App() {
   return (
@@ -41,6 +43,8 @@ function App() {
           <Tab>Pitches 📊</Tab>
           <Tab>Interactions 🖊️</Tab>
           <Tab>Interactions 📊</Tab>
+          <Tab>Timesheet 🖊️</Tab>
+          <Tab>Timesheet 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -91,6 +95,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Interactionschart />
+          </TabPanel>
+          <TabPanel>
+            <Timeform />
+          </TabPanel>
+          <TabPanel>
+            <Timechart />
           </TabPanel>
         </TabPanels>
       </Tabs>
