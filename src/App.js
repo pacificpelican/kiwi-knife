@@ -24,6 +24,8 @@ import Taxform from "./Taxesform";
 import Taxchart from "./Taxeschart";
 import Accountspayableform from "./Accountspayableform";
 import Accountspayablechart from "./Accountspayablechart";
+import Milesform from "./Carform";
+import Mileschart from "./Mileschart";
 
 function App() {
   return (
@@ -53,6 +55,8 @@ function App() {
           <Tab>Tax 📊</Tab>
           <Tab>A/P 🖊️</Tab>
           <Tab>A/P 📊</Tab>
+          <Tab>Miles 🖊️</Tab>
+          <Tab>Miles 📊</Tab>
         </TabList>
 
         <TabPanels>
@@ -121,6 +125,12 @@ function App() {
           </TabPanel>
           <TabPanel>
             <Accountspayablechart />
+          </TabPanel>
+          <TabPanel>
+            <Milesform />
+          </TabPanel>
+          <TabPanel>
+            <Mileschart />
           </TabPanel>
         </TabPanels>
       </Tabs>
