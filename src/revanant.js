@@ -9,6 +9,7 @@ import convertDate from "./convert-date";
 import Orgname from "./Orgname";
 
 import saveobjecttodatabaseshallow from "./saveobjecttodatabaseshallow";
+import checkDB from "./rundblookup";
 
 const defaultDate = convertDate();
 
@@ -150,43 +151,67 @@ export default class Revenant extends Component {
     // do nothing
   }
 
+  doLookup(type= "invoices") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ invoicesArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
+  doLookup2(type= "receivables") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ receivablesArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
   componentDidMount() {
-    let that = this;
+    this.doLookup();
+    this.doLookup2();
+    // let that = this;
 
-    let dest2 = "api/1/getreceivables/org/lovebirdsconsulting/limit/1000";
-    let dest = "api/1/getinvoices/org/lovebirdsconsulting/limit/1000";
-    fetch(dest, {})
-      .then(function (response) {
-        if (response.ok) {
-          return response.json();
-        }
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
+    // let dest2 = "api/1/getreceivables/org/lovebirdsconsulting/limit/1000";
+    // let dest = "api/1/getinvoices/org/lovebirdsconsulting/limit/1000";
+    // fetch(dest, {})
+    //   .then(function (response) {
+    //     if (response.ok) {
+    //       return response.json();
+    //     }
+    //     return response.blob();
+    //   })
+    //   .then(function (myReturn) {
+    //     console.log(myReturn);
 
-        that.setState({ invoicesArray: myReturn });
-        fetch(dest2, {})
-          .then(function (response) {
-            if (response.ok) {
-              console.log("response ok");
-              console.log(response.json);
-              for (var e in response.json) {
-                console.log(e.toString());
-              }
-              console.log(response.text);
-              return response.json();
-            }
-            throw new Error("Network did not respond.");
-            return response.blob();
-          })
-          .then(function (myNewReturn) {
-            console.log(myNewReturn);
+    //     that.setState({ invoicesArray: myReturn });
+    //     fetch(dest2, {})
+    //       .then(function (response) {
+    //         if (response.ok) {
+    //           console.log("response ok");
+    //           console.log(response.json);
+    //           for (var e in response.json) {
+    //             console.log(e.toString());
+    //           }
+    //           console.log(response.text);
+    //           return response.json();
+    //         }
+    //         throw new Error("Network did not respond.");
+    //         return response.blob();
+    //       })
+    //       .then(function (myNewReturn) {
+    //         console.log(myNewReturn);
 
-            that.setState({ receivablesArray: myNewReturn });
-            that.setState({ org: getDOMtext() });
-          });
-      });
+    //         that.setState({ receivablesArray: myNewReturn });
+    //         that.setState({ org: getDOMtext() });
+    //       });
+    //   });
   }
 
   render() {
@@ -250,11 +275,11 @@ export default class Revenant extends Component {
                   <option value={null}>none</option>
                   {this.state.receivablesArray.map(function (interVal) {
                     console.log(
-                      "interVal.value.debtor: " + interVal.value.debtor
+                      "interVal.value[0].debtor: " + interVal.value[0].debtor
                     );
                     return (
-                      <option value={interVal.value.locator}>
-                        {interVal.value.debtor} {interVal.value.date}
+                      <option value={interVal.value[0].locator}>
+                        {interVal.value[0].debtor} {interVal.value[0].date}
                       </option>
                     );
                   })}
@@ -267,11 +292,11 @@ export default class Revenant extends Component {
                   <option value={null}>none</option>
                   {this.state.invoicesArray.map(function (interVal2) {
                     console.log(
-                      "interVal2.value.debtor: " + interVal2.value.debtor
+                      "interVal2.value[0].debtor: " + interVal2.value[0].debtor
                     );
                     return (
-                      <option value={interVal2.value.invoiceLocator}>
-                        {interVal2.value.debtor} {interVal2.value.date}
+                      <option value={interVal2.value[0].invoiceLocator}>
+                        {interVal2.value[0].debtor} {interVal2.value[0].date}
                       </option>
                     );
                   })}
