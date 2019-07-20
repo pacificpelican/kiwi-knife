@@ -10,6 +10,7 @@ import convertDate from "./convert-date";
 import Orgname from "./Orgname";
 
 import saveobjecttodatabaseshallow from "./saveobjecttodatabaseshallow";
+import checkDB from "./rundblookup";
 
 const defaultDate = convertDate();
 
@@ -117,30 +118,42 @@ export default class Miler extends Component {
     this.setState({ ar: event.target.value });
   }
 
+  doLookup(type= "clients") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ receivablesArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
   UNSAFE_componentWillMount() { }
 
   componentDidMount() {
-    let that = this;
-    let dest = "/api/1/getclients/org/altaredwood/limit/100";
-    fetch(dest, {})
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
-        that.setState({ receivablesArray: myReturn });
-        that.setState({ org: getDOMtext() });
-      });
+    this.doLookup();
+    // let that = this;
+    // let dest = "/api/1/getclients/org/altaredwood/limit/100";
+    // fetch(dest, {})
+    //   .then(function (response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       console.log(response.json);
+    //       for (var e in response.json) {
+    //         console.log(e.toString());
+    //       }
+    //       console.log(response.text);
+    //       return response.json();
+    //     }
+    //     throw new Error("Network did not respond.");
+    //     return response.blob();
+    //   })
+    //   .then(function (myReturn) {
+    //     console.log(myReturn);
+    //     that.setState({ receivablesArray: myReturn });
+    //     that.setState({ org: getDOMtext() });
+    //   });
   }
 
   render() {
@@ -163,8 +176,8 @@ export default class Miler extends Component {
                 <span className="input-span">Client:
                   <select value={this.state.ar} onChange={this.updateap}><option value={null}>none</option>
                     {this.state.receivablesArray.map(function (interVal) {
-                      console.log("interVal.value.client: " + interVal.value.client);
-                      return <option value={interVal.value.locator}>{interVal.value.client} {interVal.value.date}</option>
+                      console.log("interVal.value[0].client: " + interVal.value[0].client);
+                      return <option value={interVal.value[0].locator}>{interVal.value[0].client} {interVal.value[0].date}</option>
                     })}
                   </select>
                 </span>

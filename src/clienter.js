@@ -9,6 +9,7 @@ import convertDate from "./convert-date";
 
 import saveobjecttodatabaseshallow from "./saveobjecttodatabaseshallow";
 import Orgname from "./Orgname";
+import checkDB from "./rundblookup";
 
 const defaultDate = convertDate();
 
@@ -147,30 +148,42 @@ export default class Clienter extends Component {
     // do nothing
   }
 
+  doLookup(type= "prospects") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ prospectsArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
   UNSAFE_componentWillMount() {}
 
   componentDidMount() {
-    let that = this;
-    let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
-    fetch(dest, {})
-      .then(function(response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function(myReturn) {
-        console.log(myReturn);
-        that.setState({ prospectsArray: myReturn });
-        that.setState({ org: getDOMtext() });
-      });
+    this.doLookup();
+    // let that = this;
+    // let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
+    // fetch(dest, {})
+    //   .then(function(response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       console.log(response.json);
+    //       for (var e in response.json) {
+    //         console.log(e.toString());
+    //       }
+    //       console.log(response.text);
+    //       return response.json();
+    //     }
+    //     throw new Error("Network did not respond.");
+    //     return response.blob();
+    //   })
+    //   .then(function(myReturn) {
+    //     console.log(myReturn);
+    //     that.setState({ prospectsArray: myReturn });
+    //     that.setState({ org: getDOMtext() });
+    //   });
   }
 
   render() {
@@ -233,11 +246,11 @@ export default class Clienter extends Component {
                   <option value={null}>none</option>
                   {this.state.prospectsArray.map(function(interVal) {
                     console.log(
-                      "interVal.value.prospect: " + interVal.value.prospect
+                      "interVal.value[0].prospect: " + interVal.value[0].prospect
                     );
                     return (
-                      <option value={interVal.value.locator}>
-                        {interVal.value.prospect} {interVal.value.date}
+                      <option value={interVal.value[0].locator}>
+                        {interVal.value[0].prospect} {interVal.value[0].date}
                       </option>
                     );
                   })}

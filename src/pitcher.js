@@ -10,6 +10,7 @@ import convertDate from "./convert-date";
 import Orgname from "./Orgname";
 
 import saveobjecttodatabaseshallow from "./saveobjecttodatabaseshallow";
+import checkDB from "./rundblookup";
 
 const defaultDate = convertDate();
 
@@ -106,9 +107,22 @@ export default class Pitcher extends Component {
     // do nothing
   }
 
+  doLookup(type= "prospects") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ prospectsArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
   UNSAFE_componentWillMount() { }
 
   componentDidMount() {
+
+    this.doLookup();
 
     // _collection.insertOne({
     //   audience: ctx.params.payee,
@@ -121,7 +135,6 @@ export default class Pitcher extends Component {
     //   locator: Math.floor(Math.random() * locatorScale + 1)
     // });
 
-    
 
     let that = this;
     let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
@@ -164,8 +177,8 @@ export default class Pitcher extends Component {
                 <span className="input-span">Prospect:</span>
                   <select value={this.state.prospect} onChange={this.updateNOW}><option value={null}>none</option>
                     {this.state.prospectsArray.map(function (interVal) {
-                      console.log("interVal.value.prospect: " + interVal.value.prospect);
-                      return <option value={interVal.value.locator}>{interVal.value.prospect} {interVal.value.date}</option>
+                      console.log("interVal.value[0].prospect: " + interVal.value[0].prospect);
+                      return <option value={interVal.value[0].locator}>{interVal.value[0].prospect} {interVal.value[0].date}</option>
                     })}
                   </select>
               </section>

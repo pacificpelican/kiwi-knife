@@ -11,6 +11,7 @@ import convertDate from "./convert-date";
 import Orgname from "./Orgname";
 
 import saveobjecttodatabaseshallow from "./saveobjecttodatabaseshallow";
+import checkDB from "./rundblookup";
 
 const defaultDate = convertDate();
 
@@ -228,28 +229,40 @@ export default class Timer extends Component {
 
   UNSAFE_componentWillMount() {}
 
+  doLookup(type= "clients") {
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+    
+
+    this.setState({ prospectsArray: dbResult.reverse() });
+
+    return dbResult;
+  }
+
   componentDidMount() {
-    let that = this;
-    let dest = "api/1/getclients/org/lovebirdsconsulting/limit/1000";
-    fetch(dest, {})
-      .then(function(response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function(myReturn) {
-        console.log(myReturn);
-        that.setState({ prospectsArray: myReturn });
-        that.setState({ org: getDOMtext() });
-      });
+    this.doLookup();
+    // let that = this;
+    // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/1000";
+    // fetch(dest, {})
+    //   .then(function(response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       console.log(response.json);
+    //       for (var e in response.json) {
+    //         console.log(e.toString());
+    //       }
+    //       console.log(response.text);
+    //       return response.json();
+    //     }
+    //     throw new Error("Network did not respond.");
+    //     return response.blob();
+    //   })
+    //   .then(function(myReturn) {
+    //     console.log(myReturn);
+    //     that.setState({ prospectsArray: myReturn });
+    //     that.setState({ org: getDOMtext() });
+    //   });
   }
 
   render() {
@@ -345,11 +358,11 @@ export default class Timer extends Component {
                     <option value={null}>none</option>
                     {this.state.prospectsArray.map(function(interVal) {
                       console.log(
-                        "interVal.value.client: " + interVal.value.client
+                        "interVal.value[0].client: " + interVal.value[0].client
                       );
                       return (
-                        <option value={interVal.value.locator}>
-                          {interVal.value.client} {interVal.value.date}
+                        <option value={interVal.value[0].locator}>
+                          {interVal.value[0].client} {interVal.value[0].date}
                         </option>
                       );
                     })}

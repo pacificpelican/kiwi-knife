@@ -37,10 +37,6 @@ function App() {
       <br />
       <Tabs>
         <TabList id="toplist">
-          <Tab>Objectbrowser</Tab>
-          <Tab>Desk</Tab>
-          <Tab>Spiral</Tab>
-          <Tab>Spiralviewer</Tab>
           <Tab>Expense 🖊️</Tab>
           <Tab>Expenses 📊</Tab>
           <Tab>Revenue 🖊️</Tab>
@@ -65,21 +61,13 @@ function App() {
           <Tab>A/R 📊</Tab>
           <Tab>Invoices 🖊️</Tab>
           <Tab>Invoices 📊</Tab>
+          <Tab>Objectbrowser</Tab>
+          <Tab>Desk</Tab>
+          <Tab>Spiral</Tab>
+          <Tab>Spiralviewer</Tab>
         </TabList>
 
         <TabPanels>
-          <TabPanel>
-            <Objectbrowser />
-          </TabPanel>
-          <TabPanel>
-            <Desk />
-          </TabPanel>
-          <TabPanel>
-            <Spiral />
-          </TabPanel>
-          <TabPanel>
-            <Spiralviewer />
-          </TabPanel>
           <TabPanel>
             <Createform />
           </TabPanel>
@@ -152,6 +140,18 @@ function App() {
           <TabPanel>
             <Invoicechart />
           </TabPanel>
+          <TabPanel>
+            <Objectbrowser />
+          </TabPanel>
+          <TabPanel>
+            <Desk />
+          </TabPanel>
+          <TabPanel>
+            <Spiral />
+          </TabPanel>
+          <TabPanel>
+            <Spiralviewer />
+          </TabPanel>
         </TabPanels>
       </Tabs>
       <style jsx global>{`
@@ -162,8 +162,8 @@ function App() {
             width: calc(9vw + 5px);
             padding-left: calc(1px + 0.4vw);
             padding-right: calc(1px + 0.4vw);
-            padding-top: calc(1px + 0.04vw);
-            padding-bottom: calc(1px + 0.04vw);
+            padding-top: calc(0.4pt + 0.04vw);
+            padding-bottom: calc(0.4pt + 0.04vw);
             margin-right: calc(1px + 1vw);
             margin-left: calc(1px + 1vw);
           
@@ -171,7 +171,7 @@ function App() {
           }
           button {
             width: calc(5vw + 5px);
-            height: 5vh;
+            height: calc(2.5vh);
             background-color: lightblue;
           }
         `}</style>
