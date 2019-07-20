@@ -160,11 +160,19 @@ function App() {
               sans-serif;
             background: #ddeaff;
             width: calc(9vw + 5px);
-            padding-left: calc(3px + 1vw);
-            padding-right: calc(1px + 1vw);
-            padding-top: calc(1px + 0.8vw);
-            padding-bottom: calc(1px + 0.6vw);
+            padding-left: calc(1px + 0.4vw);
+            padding-right: calc(1px + 0.4vw);
+            padding-top: calc(1px + 0.04vw);
+            padding-bottom: calc(1px + 0.04vw);
             margin-right: calc(1px + 1vw);
+            margin-left: calc(1px + 1vw);
+          
+            margin-bottom: calc(1px + 1vw);
+          }
+          button {
+            width: calc(5vw + 5px);
+            height: 5vh;
+            background-color: lightblue;
           }
         `}</style>
     </React.Fragment>
