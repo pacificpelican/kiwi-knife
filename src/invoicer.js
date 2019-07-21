@@ -135,6 +135,7 @@ export default class Invoicer extends Component {
 
   componentDidMount() {
     this.doLookup();
+    this.setState({ org: getDOMtext() });
     // let that = this;
     // let dest = "api/1/getreceivables/org/lovebirdsconsulting/limit/1000";
     // fetch(dest, {})
