@@ -163,6 +163,7 @@ export default class Clienter extends Component {
 
   componentDidMount() {
     this.doLookup();
+    this.setState({ org: getDOMtext() });
     // let that = this;
     // let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
     // fetch(dest, {})
@@ -182,7 +183,7 @@ export default class Clienter extends Component {
     //   .then(function(myReturn) {
     //     console.log(myReturn);
     //     that.setState({ prospectsArray: myReturn });
-    //     that.setState({ org: getDOMtext() });
+    //     
     //   });
   }
 

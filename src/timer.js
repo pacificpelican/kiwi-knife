@@ -54,7 +54,7 @@ export default class Timer extends Component {
     this.updateEmb = this.updateEmb.bind(this);
     this.updateRate = this.updateRate.bind(this);
     this.updateARstatus = this.updateARstatus.bind(this);
-    this.updateNOW = this.updateNOW.bind(this);
+
     this.tick = this.tick.bind(this);
     this.stopTimerCount = this.stopTimerCount.bind(this);
     this.startTimerCount = this.startTimerCount.bind(this);
@@ -90,8 +90,8 @@ export default class Timer extends Component {
       stakeholder: this.state.emb,
       description: this.state.desc,
       timeWorked: this.state.amount,
-      clientID: this.state.clientID,
-      notes: this.state.notes,
+      clientID: this.state.prospect,
+      notes: this.state.dest,
       org: this.state.org,
       locator: Math.floor(Math.random() * locatorScale + 1)
     }); //  0 value
@@ -117,7 +117,10 @@ export default class Timer extends Component {
     //   this.state.prospect;
     // let that = this;
 
-    // let total = Number(this.state.amount * this.state.rate);
+    console.log("amount: " + this.state.amount);
+    console.log("rate: " + this.state.rate);
+
+    let total = Number(Number(this.state.amount) * Number(this.state.rate));
 
     // fetch(dest, {})
     //   .then(function(response) {
@@ -130,39 +133,53 @@ export default class Timer extends Component {
     //   })
     //   .then(function(myReturn) {
     //     console.log(myReturn);
-    //     let dest2 =
-    //       "/api/1/addreceivable/amount/" +
-    //       total +
-    //       "/date/" +
-    //       that.state.amountdate +
-    //       "/payee/" +
-    //       that.state.emb +
-    //       "/description/" +
-    //       that.state.desc +
-    //       "/notes/" +
-    //       that.state.dest +
-    //       "/org/" +
-    //       that.state.org +
-    //       "/client/" +
-    //       that.state.prospect;
+
+        // let dest2 =
+        //   "/api/1/addreceivable/amount/" +
+        //   total +
+        //   "/date/" +
+        //   that.state.amountdate +
+        //   "/payee/" +
+        //   that.state.emb +
+        //   "/description/" +
+        //   that.state.desc +
+        //   "/notes/" +
+        //   that.state.dest +
+        //   "/org/" +
+        //   that.state.org +
+        //   "/client/" +
+        //   that.state.prospect;
     //     //    /api/1/addreceivable/amount/:total/date/:paydate/payee/:payee/description/:desc/notes/:notes/org/:org
 
-    //     console.log("shouldAR is " + that.state.shouldAR);
-    //     if (that.state.shouldAR === true) {
-    //       fetch(dest2, {})
-    //         .then(function(response) {
-    //           if (response.ok) {
-    //             console.log("response ok");
-    //             return response.json();
-    //           }
-    //           throw new Error("Network did not respond.");
-    //           return response.blob();
-    //         })
-    //         .then(function(myReturn) {
-    //           console.log(myReturn);
-    //         });
-    //     }
-    //   });
+    let dataObj_2 = Object.assign({}, {
+      amount: total,
+      date: this.state.amountdate,
+      debtor: this.state.emb,
+      description: this.state.desc,
+      notes: this.state.dest,
+      org: this.state.org,
+      clientID: this.state.prospect,
+      locator: Math.floor(Math.random() * locatorScale + 1)
+    }); //  0 value
+
+        console.log("shouldAR is " + this.state.shouldAR);
+        if (this.state.shouldAR === true) {
+          console.log("SAVING A/R");
+          saveobjecttodatabaseshallow([{...dataObj_2}], 'receivables', 'seisdb');
+          // fetch(dest2, {})
+          //   .then(function(response) {
+          //     if (response.ok) {
+          //       console.log("response ok");
+          //       return response.json();
+          //     }
+          //     throw new Error("Network did not respond.");
+          //     return response.blob();
+          //   })
+          //   .then(function(myReturn) {
+          //     console.log(myReturn);
+          //   });
+        }
+
   }
   updateAmount(event) {
     console.log("updated amount value: " + event.target.value);
@@ -199,7 +216,7 @@ export default class Timer extends Component {
       shouldAR: value
     });
   }
-  updateNOW(event) {
+  updateNOW = (event) => {
     console.log("updated p value: " + event.target.value);
     this.setState({ prospect: event.target.value });
   }
@@ -242,6 +259,7 @@ export default class Timer extends Component {
 
   componentDidMount() {
     this.doLookup();
+    this.setState({ org: getDOMtext() });
     // let that = this;
     // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/1000";
     // fetch(dest, {})
@@ -261,7 +279,7 @@ export default class Timer extends Component {
     //   .then(function(myReturn) {
     //     console.log(myReturn);
     //     that.setState({ prospectsArray: myReturn });
-    //     that.setState({ org: getDOMtext() });
+    //     
     //   });
   }
 
