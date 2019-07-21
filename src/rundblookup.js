@@ -20,7 +20,7 @@ const convertObj = require("object-array-converter");
         console.log("Collection %s does not exist. Creating ... 🎮", theParam);
         _collection = AccountsDB.addCollection(theParam);
       } else {
-        console.log("collection exists");
+        console.log("collection " + theParam + " exists");
       }
 
       let retData = _collection.find();
