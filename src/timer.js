@@ -371,7 +371,7 @@ export default class Timer extends Component {
               </section>
               <section className="expense-form" id="dropdown">
                 <span className="input-span">
-                  Client:
+                  Client:</span>
                   <select value={this.state.prospect} onChange={this.updateNOW}>
                     <option value={null}>none</option>
                     {this.state.prospectsArray.map(function(interVal) {
@@ -385,7 +385,7 @@ export default class Timer extends Component {
                       );
                     })}
                   </select>
-                </span>
+                
               </section>
               <section className="milage-form">
                 <span className="input-span" />

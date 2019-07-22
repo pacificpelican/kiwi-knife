@@ -3,10 +3,10 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
 
 import "./App.css";
 
-import Objectbrowser from "./Objectbrowser";
-import Spiral from "./Spiral";
-import Desk from "./Desk";
-import Spiralviewer from "./Spiralviewer";
+// import Objectbrowser from "./Objectbrowser";
+// import Spiral from "./Spiral";
+// import Desk from "./Desk";
+// import Spiralviewer from "./Spiralviewer";
 import Createform from "./Expenseform";
 import Expenses from "./Expensechart";
 import Revenueform from "./Revenueform";
@@ -62,10 +62,6 @@ function Tabspage() {
           <Tab>A/R 📊</Tab>
           <Tab>Invoices 🖊️</Tab>
           <Tab>Invoices 📊</Tab>
-          <Tab>Objectbrowser</Tab>
-          <Tab>Desk</Tab>
-          <Tab>Spiral</Tab>
-          <Tab>Spiralviewer</Tab>
         </TabList>
 
         <TabPanels>
@@ -141,18 +137,6 @@ function Tabspage() {
           <TabPanel>
             <Invoicechart />
           </TabPanel>
-          <TabPanel>
-            <Objectbrowser />
-          </TabPanel>
-          <TabPanel>
-            <Desk />
-          </TabPanel>
-          <TabPanel>
-            <Spiral />
-          </TabPanel>
-          <TabPanel>
-            <Spiralviewer />
-          </TabPanel>
         </TabPanels>
       </Tabs>
       <style jsx global>{`
@@ -171,7 +155,7 @@ function Tabspage() {
             margin-bottom: calc(1px + 1vw);
           }
           button {
-            width: calc(5vw + 5px);
+            width: calc(8vw + 7px);
             height: calc(2.5vh);
             background-color: lightblue;
           }

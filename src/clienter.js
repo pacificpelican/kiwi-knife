@@ -60,7 +60,6 @@ export default class Clienter extends Component {
         " notes: " +
         this.state.notes
     );
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
     event.preventDefault();
 
     let dataObj = Object.assign({}, {
@@ -92,26 +91,6 @@ export default class Clienter extends Component {
       "/prospectid/" +
       this.state.prospect;
     let that = this;
-
-    // fetch(dest, {})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       // console.log(response.json);
-    //       // for (var e in response.json) {
-    //       //   console.log(e.toString());
-    //       // }
-    //       // console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-
-    //     //  that.setState({ pricesAndCaps: oldArr });
-    //   });
   }
 
   updateAmount(event) {

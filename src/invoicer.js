@@ -174,7 +174,7 @@ export default class Invoicer extends Component {
               <section className="expense-form"><span className="input-span">Description: </span><input required id="input-description" value={this.state.desc} onChange={this.updateDescription} /></section>
               <section className="expense-form"><span className="input-span">Notes: </span><input required id="input-notes" value={this.state.notes} onChange={this.updateNotes} /></section>
               <section className="revenue-form" id="dropdown">
-                <span className="input-span">A/R:
+                <span className="input-span">A/R:</span>
                   <select value={this.state.arid} onChange={this.updatear}><option value={null}>none</option>
                     {this.state.receivablesArray.map(function (interVal) {
                       console.log("interVal.value[0].debtor: " + interVal.value[0].debtor);
@@ -182,7 +182,7 @@ export default class Invoicer extends Component {
                       return <option value={interVal.value[0].locator}>{interVal.value[0].debtor} {interVal.value[0].date}</option>
                     })}
                   </select>
-                </span>
+                
               </section>
               <section className="expense-form"><span className="input-span"></span><input type="submit" value="add invoice" id="submit-expenses" /></section>
             </form>

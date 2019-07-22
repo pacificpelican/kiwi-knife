@@ -22,8 +22,8 @@ export default class Textframe extends Component {
           <li id="file-link"><a onClick={this.reloadOnce} href="#">Refresh()</a></li>
           <li id="file-link"><a href="/Objectbrowser">Objectbrowser</a></li>
           <li id="file-link"><a href="/Desk">Desk</a></li>
-          <li id="file-link"><Link href="/Spiral"><a>Spiral</a></Link></li>
-          <li id="file-link"><Link href="/Settings"><a>Settings</a></Link></li>
+          <li id="file-link"><a href="/Spiral">Spiral</a></li>
+          <li id="file-link"><a href="/Settings">Settings</a></li>
         </ul>
         <section id="content-section">
         
