@@ -9,6 +9,7 @@ import Spiralviewer from "./Spiralviewer";
 import AllTabs from "./Tabs";
 import Edit from "./Edit";
 import Delete from "./Delete";
+import Settings from "./Settings";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Edit path="Edit" />
         <Delete path="Delete" />
         <Delete path="Delete/:tuple/:val/:store/:table/:objprop" />
+        <Settings path="Settings" />
         {/* <Edit path="Edit" /> 
         <Edit path="edit">     //  "/dashboard"
           <Edit path=":tupleId"/>     //  "/dashboard/:reportId"
