@@ -7,6 +7,7 @@ import Desk from "./Desk";
 import Spiralviewer from "./Spiralviewer";
 
 import AllTabs from "./Tabs";
+import Edit from "./Edit";
 
 function App() {
   return (
@@ -17,6 +18,14 @@ function App() {
         <Desk path="Desk" />
         <Spiral path="Spiral" />
         <Spiralviewer path="Spiralviewer" />
+        <Edit path="Edit/:tuple/:val/:store/:table/:objprop" />
+        <Edit path="Edit" />
+        {/* <Edit path="Edit" /> 
+        <Edit path="edit">     //  "/dashboard"
+          <Edit path=":tupleId"/>     //  "/dashboard/:reportId"
+          <Invoices path="invoices"/>    //  "/dashboard/invoices"
+          <Team path="team"/>            //  "/dashboard/team" 
+        </Edit> */}
       </Router>
       <style jsx global>{`
          

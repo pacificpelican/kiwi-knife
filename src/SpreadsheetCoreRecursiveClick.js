@@ -92,20 +92,11 @@ class SpreadsheetCoreRecursiveClick extends Component {
               } else {
                 retSet.push(
                   <span key={valArr[i]} className="valSheetRow">
-                    <Link
-                      href={{
-                        pathname: "/Edit",
-                        query: {
-                          tuple: lastkey,
-                          val: valArr[i],
-                          store: theStore,
-                          table: theTable,
-                          objprop: keyArr[i]
-                        }
-                      }}
+                    <a
+                      href={`/Edit/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
-                      <a>{valArr[i] + " "}</a>
-                    </Link>{" "}
+                      {valArr[i] + " "}
+                    </a>{" "}
                     <Link
                       href={{
                         pathname: "/View",
