@@ -38,10 +38,10 @@ const convertObj = require("object-array-converter");
       console.log(retData);
       //console.log(newData);
       retData.forEach(function(el){
-        console.log(el[0]);
-        console.log(el[0].invoiceLocator);
-        if (el[0].invoiceLocator === Number(tupleByLocator)) {
-          retObject = el[0];
+        console.log(el);
+        console.log(el.invoiceLocator);
+        if (el.invoiceLocator === Number(tupleByLocator)) {
+          retObject = el;
         }
       })
       apiDataDB = retObject;

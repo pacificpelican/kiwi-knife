@@ -275,11 +275,11 @@ export default class Revenant extends Component {
                   <option value={null}>none</option>
                   {this.state.receivablesArray.map(function (interVal) {
                     console.log(
-                      "interVal.value[0].debtor: " + interVal.value[0].debtor
+                      "interVal.value.debtor: " + interVal.value.debtor
                     );
                     return (
-                      <option value={interVal.value[0].locator}>
-                        {interVal.value[0].debtor} {interVal.value[0].date}
+                      <option value={interVal.value.locator}>
+                        {interVal.value.debtor} {interVal.value.date}
                       </option>
                     );
                   })}
@@ -292,11 +292,11 @@ export default class Revenant extends Component {
                   <option value={null}>none</option>
                   {this.state.invoicesArray.map(function (interVal2) {
                     console.log(
-                      "interVal2.value[0].debtor: " + interVal2.value[0].debtor
+                      "interVal2.value.debtor: " + interVal2.value.debtor
                     );
                     return (
-                      <option value={interVal2.value[0].invoiceLocator}>
-                        {interVal2.value[0].debtor} {interVal2.value[0].date}
+                      <option value={interVal2.value.invoiceLocator}>
+                        {interVal2.value.debtor} {interVal2.value.date}
                       </option>
                     );
                   })}
