@@ -4,7 +4,7 @@ import React, { Component } from "react";
 //  by Dan McKeown http://danmckeown.info copyright 2019
 
 const Expensechartrow = ({interVal}) => (
-  <div className="dataZone"><span className="expense-date">{interVal.value[0].date}</span><span className="expense-amount">{interVal.value[0].amount}</span><span className="expense-description">{interVal.value[0].description}</span><span className="expense-payee">{interVal.value[0].payee}</span><span className="expense-notes">{interVal.value[0].notes}</span></div>
+  <div className="dataZone"><span className="expense-date">{interVal.value.date}</span><span className="expense-amount">{interVal.value.amount}</span><span className="expense-description">{interVal.value.description}</span><span className="expense-payee">{interVal.value.payee}</span><span className="expense-notes">{interVal.value.notes}</span></div>
  );
 
 export default Expensechartrow;

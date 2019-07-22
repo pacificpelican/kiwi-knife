@@ -52,11 +52,11 @@ class Invoicechartrow extends Component {
     let interVal = this.props.interVal;
     return (
       <div className="dataZone">
-        <span className="accountrecievable-date" key={interVal.value[0].date}>{interVal.value[0].date}</span>
-        <span className="accountrecievable--amount" key={interVal.value[0].amount}>{interVal.value[0].amount}</span>
-        <span className="accountrecievable-description" key={interVal.value[0].description}>{interVal.value[0].description}</span>
-        <span className="accountrecievable--payee" key={interVal.value[0].debtor}>{interVal.value[0].debtor}</span>
-        <span className="accountrecievable-notes" key={interVal.value[0].notes}>{interVal.value[0].notes}</span>
+        <span className="accountrecievable-date" key={interVal.value.date}>{interVal.value.date}</span>
+        <span className="accountrecievable--amount" key={interVal.value.amount}>{interVal.value.amount}</span>
+        <span className="accountrecievable-description" key={interVal.value.description}>{interVal.value.description}</span>
+        <span className="accountrecievable--payee" key={interVal.value.debtor}>{interVal.value.debtor}</span>
+        <span className="accountrecievable-notes" key={interVal.value.notes}>{interVal.value.notes}</span>
         <section className="details-printout">
           <details>
             <button id="openPrintout" onClick={this.openModal}>Print Invoice</button>
@@ -67,7 +67,7 @@ class Invoicechartrow extends Component {
               style={customStyles}
               contentLabel="Example Modal"
             >
-            <Invoiceprinoutwrapper invoicetracker={interVal.value[0].invoiceLocator} />
+            <Invoiceprinoutwrapper invoicetracker={interVal.value.invoiceLocator} />
             </Modal>
           </details>
         </section>

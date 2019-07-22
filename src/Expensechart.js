@@ -61,7 +61,7 @@ export default class Expensechart extends Component {
           <div id="dataHeader" className="dataZone"><span className="expense-date" key="date-header">date</span><span className="expense-amount" key="amount-header">amount</span><span className="expense-description" key="description-header">description</span><span className="expense-payee" key="payee-header">payee</span><span className="expense-notes" key="notes-header">notes</span></div>
           {this.state.expeneseArray.map(function (interVal) {
             console.log(interVal);
-            console.log("interVal.value[0].amount: " + interVal.value[0].amount);
+            console.log("interVal.value.amount: " + interVal.value.amount);
             console.log("interVal: " + interVal);
             console.log("interVal key: " + interVal.key);
             return <Expensechartrow key={interVal.key + 1} interVal={interVal} />

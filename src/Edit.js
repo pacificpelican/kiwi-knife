@@ -10,6 +10,8 @@ import Footernav from "./Footernav";
 
 import reloadOnce from "./reloadOnce";
 
+import postDataWildcard from "./postDataWildcard";
+
 class Edit extends Component {
   state = {
     userObjectAsk: "_"
@@ -61,20 +63,29 @@ class Edit extends Component {
       "/tuple/" +
       tuple;
 
+      postDataWildcard(
+        store,
+        obj,
+        tuple,
+        objprop,
+        objkey,
+        newval
+      );
+
     console.log("dest: " + dest);
 
-    fetch(dest, { method: "post" })
-      .then(function(response) {
-        if (response.ok) {
-          console.log("response ok");
-          return response.json();
-        } else {
-          throw new Error(response.Error);
-        }
-      })
-      .then(function(myReturn) {
-        console.log(myReturn);
-      });
+    // fetch(dest, { method: "post" })
+    //   .then(function(response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       return response.json();
+    //     } else {
+    //       throw new Error(response.Error);
+    //     }
+    //   })
+    //   .then(function(myReturn) {
+    //     console.log(myReturn);
+    //   });
   }
 
   componentDidMount(props) {

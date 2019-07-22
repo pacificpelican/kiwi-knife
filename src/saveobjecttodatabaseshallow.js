@@ -42,7 +42,7 @@ export default function saveobjecttodatabaseshallow (
         // //  serverObject = JSON.parse(serverObject);
         // console.log(serverObject);
 
-        let dbObject = Object.assign(newData, {
+        let dbObject = Object.assign(newData[0], {
           locator: Math.floor(Math.random() * locatorScale + 1),
           created_at_time: Date.now()
         });
