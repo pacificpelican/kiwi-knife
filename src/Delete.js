@@ -1,8 +1,8 @@
 //  seis copyright 2017-2019
-//  Edit.js
-//  via mlBench & danmckeown.info
+//  Delete.js
+//  via Seis, mlBench & danmckeown.info
 import React, { Component } from "react";
-import { withRouter } from 'next/router';
+//  import { withRouter } from 'next/router';
 
 import { Button } from '@smooth-ui/core-sc';
 import Card from '@material-ui/core/Card';
@@ -11,6 +11,8 @@ import Headernav from "./Headernav";
 import Footernav from "./Footernav";
 
 import reloadOnce from "./reloadOnce";
+
+import deleteDataWildcard from "./deleteDataWildcard";
 
 class Delete extends Component {
   state = {
@@ -36,7 +38,7 @@ class Delete extends Component {
   handlesubmit = (event) => {
     const {router} = this.props;
     console.log("about to update collection");
-    let cont = this.letServerUpdate(router.query.store, router.query.table, router.query.tuple);
+    let cont = this.letServerUpdate(this.props.store, this.props.table, this.props.tuple);
   }
 
   letServerUpdate(store, obj, tuple) {
@@ -46,26 +48,35 @@ class Delete extends Component {
 
     dest = apiUrlPrefix + '/api/1/deletedata/db/' + store + '/object/' + obj + '/tuple/' + tuple;
 
+    deleteDataWildcard(
+      store,
+      obj,
+      tuple,
+      `none`,
+      `none`,
+      `none`
+    );
+
     console.log("dest: " + dest);
 
-    fetch(dest, {method: 'post'})
-      .then(function(response) {
-        if (response.ok) {
-          console.log("response ok");
-          return response.json();
-        }
-        else {
-          throw new Error(response.Error);
-        }
-    })
-      .then(function(myReturn) {
-        console.log(myReturn);
-    });
+    // fetch(dest, {method: 'post'})
+    //   .then(function(response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       return response.json();
+    //     }
+    //     else {
+    //       throw new Error(response.Error);
+    //     }
+    // })
+    //   .then(function(myReturn) {
+    //     console.log(myReturn);
+    // });
   }
 
   componentDidMount(props) {
-    const {router} = this.props;
-    this.setState({userObjectAsk : router.query.val});
+    // const {router} = this.props;
+    // this.setState({userObjectAsk : router.query.val});
   }
 
   goBack() {
@@ -73,10 +84,10 @@ class Delete extends Component {
   }
 
   render(props) {
-    const {router} = this.props;
-    const tuple = router.query.tuple;
-    let store = router.query.store;
-    let table = router.query.table;
+  //  const {router} = this.props;
+    const tuple = this.props.tuple;
+    let store = this.props.store;
+    let table = this.props.table;
 
     return (
       <div id="editContainer" className="mlBench-content-wrappers">
@@ -145,4 +156,4 @@ class Delete extends Component {
   }
 }
 
-export default withRouter(Delete);
+export default Delete;
