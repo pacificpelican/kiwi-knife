@@ -24,7 +24,7 @@ export default class Invoicechart extends Component {
           <Invoiceprintout invoicetracker={this.props.invoicetracker} />
         </div>
        
-        <style jsx global>{`
+        <style global>{`
            
             `}</style>
       </div>

@@ -64,7 +64,7 @@ export default class Prospectschart extends Component {
           })}
         </div>
        
-        <style jsx global>{`
+        <style global>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
               --fonts-ui: "Hack", "Fira Code", "Menlo", monospace;

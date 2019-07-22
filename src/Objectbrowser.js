@@ -201,7 +201,7 @@ class Objectbrowser extends Component {
         <Errorboundary>
           <SpreadsheetObjectbrowser dbdataArr={this.state.dbdataArrState} />
         </Errorboundary>
-        <style jsx global>{`
+        <style global>{`
           h1#desk {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

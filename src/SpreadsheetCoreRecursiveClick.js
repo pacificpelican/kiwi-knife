@@ -109,18 +109,11 @@ class SpreadsheetCoreRecursiveClick extends Component {
                     >
                       <a>🏤</a>
                     </Link>{" "}
-                    <Link
-                      href={{
-                        pathname: "/Delete",
-                        query: {
-                          tuple: lastkey,
-                          store: theStore,
-                          table: theTable
-                        }
-                      }}
+                    <a
+                      href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
-                      <a>❌</a>
-                    </Link>
+                      ❌
+                    </a>
                   </span>
                 );
               }
@@ -132,7 +125,7 @@ class SpreadsheetCoreRecursiveClick extends Component {
             return [...retSet];
           })}
         </section>
-        <style jsx>{`
+        <style>{`
           .spread {
             font-family: "Ubuntu Mono", "Inconsolata", "Hack", "Fira Code",
               Menlo, monospace;

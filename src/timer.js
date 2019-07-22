@@ -395,7 +395,7 @@ export default class Timer extends Component {
             <Orgname />
           </section>
         </div>
-        <style jsx>{`
+        <style>{`
           div.pear-content {
             font-family: "Hack", "Fira Code", "Menlo", monospace;
           }

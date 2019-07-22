@@ -10,7 +10,7 @@ export default class Homelink extends Component {
     return (
       <span className="home-link">
         <a href="../../../../../..">Home</a>
-        <style jsx>
+        <style>
           {`
             div.home-link {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;

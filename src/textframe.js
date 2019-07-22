@@ -28,7 +28,7 @@ export default class Textframe extends Component {
         <section id="content-section">
         
         </section>
-        <style jsx>{`
+        <style>{`
             div#ladder {
               height: calc(20px + 15vh);
             }

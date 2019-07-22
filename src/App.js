@@ -8,6 +8,7 @@ import Spiralviewer from "./Spiralviewer";
 
 import AllTabs from "./Tabs";
 import Edit from "./Edit";
+import Delete from "./Delete";
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
         <Spiralviewer path="Spiralviewer" />
         <Edit path="Edit/:tuple/:val/:store/:table/:objprop" />
         <Edit path="Edit" />
+        <Delete path="Delete" />
+        <Delete path="Delete/:tuple/:val/:store/:table/:objprop" />
         {/* <Edit path="Edit" /> 
         <Edit path="edit">     //  "/dashboard"
           <Edit path=":tupleId"/>     //  "/dashboard/:reportId"
@@ -27,7 +30,7 @@ function App() {
           <Team path="team"/>            //  "/dashboard/team" 
         </Edit> */}
       </Router>
-      <style jsx global>{`
+      <style global>{`
          
         `}</style>
     </React.Fragment>

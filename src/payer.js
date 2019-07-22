@@ -157,7 +157,7 @@ export default class Payer extends Component {
           </section>
           <Orgname />
         </div>
-        <style jsx>{`
+        <style>{`
             div.pear-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }

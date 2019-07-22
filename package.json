@@ -1,6 +1,6 @@
 {
   "name": "kiwi-knife",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "accounting app | aka Quarter",
   "author": "Dan McKeown <d@sf3am.com",
   "license": "ISC",
@@ -33,7 +33,10 @@
     "object-array-converter": "^1.0.1",
     "react-modal": "^3.9.1",
     "react-x-editable": "^0.0.10-beta",
-    "@reach/router": "^1.2.1"
+    "@reach/router": "^1.2.1",
+    "@smooth-ui/core-sc": "^10.1.0",
+    "grommet": "^2.7.4",
+    "styled-components": "^4.3.2"
   },
   "devDependencies": {
     "concurrently": "^3.6.0",

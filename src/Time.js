@@ -79,7 +79,7 @@ export default class Time extends Component {
           <span>{this.state.revenueTotal}</span>
         </section>
         <section id="content-section" />
-        <style jsx>
+        <style>
           {`
             div.pear-content {
               font-family: "Hack", "Fira Code", "Menlo", monospace;

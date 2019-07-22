@@ -11,7 +11,7 @@ export default class Timeform extends Component {
     return (
       <div id="basicComponentDiv">
         <Timer />
-        <style jsx>
+        <style>
           {`
             div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;

@@ -139,7 +139,7 @@ function Tabspage() {
           </TabPanel>
         </TabPanels>
       </Tabs>
-      <style jsx global>{`
+      <style global>{`
           #toplist button {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

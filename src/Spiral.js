@@ -110,7 +110,7 @@ export default class Spiral extends Component {
 
         </div>
        
-        <style jsx>{`
+        <style>{`
           header, footer, footer a {
             font-family: "Hack", "Fira Code", "Inconsolata", "Anonymous Pro", Menlo, monospace;
             color: black;
