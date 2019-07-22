@@ -223,7 +223,7 @@ class Desk extends Component {
             margin-top: 12px;
             margin-right: 10px;
             margin-bottom: 0.6rem;
-            line-height: 3.8;
+            line-height: 4.8;
             padding-left: calc(3px + 1vw);
             padding-right: calc(1px + 1vw);
             padding-top: calc(1px + 1.8vw);
