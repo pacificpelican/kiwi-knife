@@ -45,19 +45,18 @@ export default function postDataWildcard(
 
     console.log("tuple: " + tuple);
 
-    // record = _collection.findObject({
-    //   locator: { $aeq: tuple },
-    //   [objkeyString]: { $contains: objvalString }
-    // });
-
-    record = _collection.findObject({'locator':tuple.toString()});
+    record = _collection.findObject({
+      locator: { $aeq: tuple },
+      [objkeyString]: { $contains: objvalString }
+    });
 
     console.log(record);
     console.log(tuple);
 
     if ((typeof record === 'undefined') || (record === null)) {
       console.log('attempting to match based on locator only')
-      record = _collection.findOne({ locator: { $aeq: tuple } });
+      record = _collection.findObject({'locator':tuple.toString()});
+    //  record = _collection.findOne({ locator: { $aeq: tuple } });
     // record = _collection.findObject({ amount: "66" });
     //  record = _collection.find({'locator': { '$regex' : /`${locator}`/ }});
     }
