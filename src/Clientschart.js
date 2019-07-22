@@ -17,14 +17,14 @@ export default class Clientschart extends Component {
   }
 
   doLookup(type = 'clients') {
-      let dbResult = checkDB(type, 'seisdb');
-      console.log('ran checkDB');
-      console.log(dbResult);
-      
-  
-      this.setState({ expeneseArray: dbResult.reverse() });
-  
-      return dbResult;
+    let dbResult = checkDB(type, 'seisdb');
+    console.log('ran checkDB');
+    console.log(dbResult);
+
+
+    this.setState({ expeneseArray: dbResult.reverse() });
+
+    return dbResult;
     // let that = this;
     // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/100";
     // fetch(dest, {})

@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Interacter from "./interacter";
 
 export default class Interactionsform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

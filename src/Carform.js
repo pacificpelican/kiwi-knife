@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Miler from "./miler";
 
 export default class Carform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

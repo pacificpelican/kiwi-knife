@@ -39,8 +39,6 @@ class Orgform extends Component {
       });
   }
 
-  UNSAFE_componentWillMount() { }
-
   componentDidMount() {
     this.doLookup();
   }

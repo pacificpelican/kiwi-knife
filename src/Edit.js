@@ -30,7 +30,7 @@ class Edit extends Component {
   };
 
   handlesubmit = event => {
-    const {router} = this.props;
+    const { router } = this.props;
     console.log(router);
     console.log("about to update collection");
     let cont = this.letServerUpdate(
@@ -63,33 +63,20 @@ class Edit extends Component {
       "/tuple/" +
       tuple;
 
-      postDataWildcard(
-        store,
-        obj,
-        tuple,
-        objprop,
-        objkey,
-        newval
-      );
+    postDataWildcard(
+      store,
+      obj,
+      tuple,
+      objprop,
+      objkey,
+      newval
+    );
 
     console.log("dest: " + dest);
-
-    // fetch(dest, { method: "post" })
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     } else {
-    //       throw new Error(response.Error);
-    //     }
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   componentDidMount(props) {
-    const {router} = this.props;
+    const { router } = this.props;
     this.setState({ userObjectAsk: this.props.val });
   }
 
@@ -98,7 +85,7 @@ class Edit extends Component {
   }
 
   render(props) {
-    const {router} = this.props;
+    const { router } = this.props;
     const tuple = this.props.tuple;
     let val = this.props.val;
     let store = this.props.store;

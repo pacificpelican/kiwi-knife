@@ -9,7 +9,6 @@ const convertObj = require("object-array-converter");
     });
     console.log(dbOBJ.toString());
     const theParam = dbOBJ.toString();
-    //let newData = req.params.newdata;
 
     const that = this;
     let retArr = new Array();
@@ -25,13 +24,12 @@ const convertObj = require("object-array-converter");
 
       let retData = _collection.find();
       console.log(retData);
-      //console.log(newData);
+
       apiDataDB = retData;
 
       let respObj = Object.assign({}, apiDataDB);
       let respArr = convertObj.toArray(respObj);
       
-    //  that.setState({ dbdata: respArr, dbdataArr: respArr })
       retArr = respArr;
     });
     return retArr;

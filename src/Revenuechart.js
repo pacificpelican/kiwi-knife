@@ -19,38 +19,12 @@ export default class Revenuechart extends Component {
 
   doLookup(type = 'revenues') {
     let dbResult = checkDB(type, 'seisdb');
-      console.log('ran checkDB');
-      console.log(dbResult);
+    console.log('ran checkDB');
+    console.log(dbResult);
 
-      this.setState({ revenueArray: dbResult.reverse() });
+    this.setState({ revenueArray: dbResult.reverse() });
 
-      return dbResult;
-
-    // let that = this;
-    // let dest =
-    //   "http://localhost:3005/api/1/getrevenue/org/lovebirdsconsulting/limit/100";
-    // fetch(dest, {})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response 2 ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ revenueArray: myReturn });
-    //   });
-  }
-
-  UNSAFE_componentWillMount() {
-    
+    return dbResult;
   }
 
   componentDidMount() {
@@ -80,7 +54,7 @@ export default class Revenuechart extends Component {
               notes
             </span>
           </div>
-          {this.state.revenueArray.map(function(interVal) {
+          {this.state.revenueArray.map(function (interVal) {
             console.log("interVal.value.amount: " + interVal.value.amount);
             return <Revenuechartrow key={interVal.key + 1} interVal={interVal} />;
           })}

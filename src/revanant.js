@@ -95,21 +95,7 @@ export default class Revenant extends Component {
       /invid/ +
       this.state.iState;
 
-    // let that = this;
-
     console.log(dest);
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   updateAmount(event) {
@@ -176,42 +162,6 @@ export default class Revenant extends Component {
   componentDidMount() {
     this.doLookup();
     this.doLookup2();
-    // let that = this;
-
-    // let dest2 = "api/1/getreceivables/org/lovebirdsconsulting/limit/1000";
-    // let dest = "api/1/getinvoices/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       return response.json();
-    //     }
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-
-    //     that.setState({ invoicesArray: myReturn });
-    //     fetch(dest2, {})
-    //       .then(function (response) {
-    //         if (response.ok) {
-    //           console.log("response ok");
-    //           console.log(response.json);
-    //           for (var e in response.json) {
-    //             console.log(e.toString());
-    //           }
-    //           console.log(response.text);
-    //           return response.json();
-    //         }
-    //         throw new Error("Network did not respond.");
-    //         return response.blob();
-    //       })
-    //       .then(function (myNewReturn) {
-    //         console.log(myNewReturn);
-
-    //         that.setState({ receivablesArray: myNewReturn });
-    //         that.setState({ org: getDOMtext() });
-    //       });
-    //   });
   }
 
   render() {

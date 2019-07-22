@@ -24,7 +24,7 @@ export default class Orger extends Component {
     event.preventDefault();
 
     let dest = "/api/1/updateorg/date/" + this.state.amountdate + "/name/" + this.state.payee;
-   
+
     let that = this;
 
     localStorage.setItem('org', this.state.payee);
@@ -57,10 +57,8 @@ export default class Orger extends Component {
     // do nothing
   }
 
-  UNSAFE_componentWillMount() { }
+  componentDidMount() {
 
-  componentDidMount() { 
-    
   }
 
   render() {

@@ -3,6 +3,9 @@ import React, { Component } from "react";
 import Textframe from "./textframe";
 import Orgform from "./Orgform";
 import About from "./About";
+import Support from "./Support";
+
+import Dan from "./Dan";
 
 //  Settings.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
@@ -21,6 +24,7 @@ export default class Settings extends Component {
   render() {
     return (
       <div id="basicComponentDiv">
+        <Support />
         <Textframe />
         <article id="no-settings-message">
           <span id="the-date" />
@@ -29,6 +33,9 @@ export default class Settings extends Component {
         <section>
           <Orgform />
         </section>
+        <br />
+        <br />
+        <Dan />
         <style jsx global>{`
           :root {
             --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto",
@@ -64,6 +71,9 @@ export default class Settings extends Component {
           }
           div#dataHeader span {
             font-weight: bold;
+          }
+          #no-settings-message {
+            visibility: hidden;
           }
         `}</style>
       </div>

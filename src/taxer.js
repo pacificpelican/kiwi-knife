@@ -58,19 +58,8 @@ export default class Revenant extends Component {
       " notes: " +
       this.state.notes
     );
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
-    event.preventDefault();
 
-    // _collection.insertOne({
-    //   amount: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   payee: ctx.params.payee,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   org: ctx.params.org,
-    //   accountspayableid: ctx.params.arid,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
+    event.preventDefault();
 
     let dataObj = Object.assign({}, {
       date: this.state.amountdate,
@@ -84,43 +73,6 @@ export default class Revenant extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{...dataObj}], 'taxes', 'seisdb');
-
-    // let dest =
-    //   "/api/1/addtax/amount/" +
-    //   this.state.amount +
-    //   "/date/" +
-    //   this.state.amountdate +
-    //   "/payee/" +
-    //   this.state.payee +
-    //   "/description/" +
-    //   this.state.desc +
-    //   "/notes/" +
-    //   this.state.notes +
-    //   "/org/" +
-    //   this.state.org +
-    //   "/apid/" +
-    //   this.state.ar;
-    // let that = this;
-
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       // console.log(response.json);
-    //       // for (var e in response.json) {
-    //       //   console.log(e.toString());
-    //       // }
-    //       // console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-
-    //     //  that.setState({ pricesAndCaps: oldArr });
-    //   });
   }
 
   updateAmount(event) {
@@ -168,31 +120,8 @@ export default class Revenant extends Component {
     return dbResult;
   }
 
-  UNSAFE_componentWillMount() { }
-
   componentDidMount() {
     this.doLookup();
-    // let that = this;
-    // let dest = "api/1/getpayables/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ receivablesArray: myReturn });
-    //     that.setState({ org: getDOMtext() });
-    //   });
   }
 
   render() {

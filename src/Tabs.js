@@ -3,10 +3,6 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
 
 import "./App.css";
 
-// import Objectbrowser from "./Objectbrowser";
-// import Spiral from "./Spiral";
-// import Desk from "./Desk";
-// import Spiralviewer from "./Spiralviewer";
 import Createform from "./Expenseform";
 import Expenses from "./Expensechart";
 import Revenueform from "./Revenueform";

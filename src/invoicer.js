@@ -42,18 +42,6 @@ export default class Invoicer extends Component {
     console.log('Receivable data: ' + this.state.amount + " date: " + this.state.amountdate + " description: " + this.state.desc + " payee: " + this.state.payee + " notes: " + this.state.notes);
     event.preventDefault();
 
-    // _collection.insertOne({
-    //   amount: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   debtor: ctx.params.payee,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   org: ctx.params.org,
-    //   accountsreceivableid: ctx.params.arid,
-    //   invoiceLocator: Math.floor(Math.random() * locatorScale + 1),
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
-
     let dataObj = Object.assign({}, {
       amount: this.state.amount,
       date: this.state.amountdate,
@@ -68,22 +56,6 @@ export default class Invoicer extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{...dataObj}], 'invoices', 'seisdb');
-
-    // let dest = "/api/1/addinvoice/amount/" + this.state.amount + "/date/" + this.state.amountdate + "/payee/" + this.state.payee + "/description/" + this.state.desc + "/notes/" + this.state.notes + "/org/" + this.state.org + "/arid/" + this.state.arid;
-    // let that = this;
-
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   updateAmount(event) {
@@ -131,32 +103,9 @@ export default class Invoicer extends Component {
     return dbResult;
   }
 
-  UNSAFE_componentWillMount() { }
-
   componentDidMount() {
     this.doLookup();
     this.setState({ org: getDOMtext() });
-    // let that = this;
-    // let dest = "api/1/getreceivables/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ receivablesArray: myReturn });
-    //     that.setState({ org: getDOMtext() });
-    //   });
   }
 
   render() {

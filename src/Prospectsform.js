@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Prospector from "./prospector";
 
 export default class Prospectsform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

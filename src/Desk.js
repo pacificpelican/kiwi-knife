@@ -43,16 +43,15 @@ class Desk extends Component {
 
   runDBlookup(dbOBJ, db = 'seisdb') {
     var apiDataDB = {};
- 
+
     const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
       env: 'BROWSER'
     });
-    //console.log(req.params);
+
     const theParam = dbOBJ.toString();
-    //let newData = req.params.newdata;
 
     const that = this;
-    AccountsDB.loadDatabase({}, function() {
+    AccountsDB.loadDatabase({}, function () {
       let _collection = AccountsDB.getCollection(theParam);
 
       if (!_collection) {
@@ -64,14 +63,13 @@ class Desk extends Component {
 
       let retData = _collection.find();
       console.log(retData);
-      //console.log(newData);
+
       apiDataDB = retData;
 
       let respObj = Object.assign({}, apiDataDB);
       let respArr = convertObj.toArray(respObj);
-      
-      that.setState({ dbdata: respArr, dbdataArr: respArr })
 
+      that.setState({ dbdata: respArr, dbdataArr: respArr })
     });
   }
 
@@ -80,7 +78,7 @@ class Desk extends Component {
   }
 
   pickSeis = () => {
-    this.setState({ userObjectAsk: "seis"});
+    this.setState({ userObjectAsk: "seis" });
   }
 
   handlecValueChange(event) {
@@ -97,7 +95,7 @@ class Desk extends Component {
     let cont = runDBlookup(this.state.userObjectAsk, this.state.userDBrequest);
     const retCont = noTrueArraysman(cont);
     console.log(retCont);
-    this.setState({dbdataArr: noTrueArraysman(retCont)});
+    this.setState({ dbdataArr: noTrueArraysman(retCont) });
   }
 
   forEachDb(objArr) {
@@ -137,10 +135,10 @@ class Desk extends Component {
 
   componentDidMount = () => {
     if (this.props.userObjectAsk) {
-      this.setState({userObjectAsk: this.props.userObjectAsk})
+      this.setState({ userObjectAsk: this.props.userObjectAsk })
     }
     if (this.props.userDBrequest) {
-      this.setState({userDBrequest: this.props.userDBrequest})
+      this.setState({ userDBrequest: this.props.userDBrequest })
     }
   }
 
@@ -169,7 +167,7 @@ class Desk extends Component {
             <span id="db-label">database: </span><Input id="user-db-name-input" onChange={this.handleDBvalChange} value={this.state.userDBrequest} />
           </section>
         </section>
-        
+
         <aside>
           app database table: [<span id="clickSeis" onClick={this.pickSeis}>seis</span>]
           <br />

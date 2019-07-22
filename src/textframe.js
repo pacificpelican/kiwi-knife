@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-import Link from "next/link";
 
 //  textframe.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
@@ -26,7 +25,7 @@ export default class Textframe extends Component {
           <li id="file-link"><a href="/Settings">Settings</a></li>
         </ul>
         <section id="content-section">
-        
+
         </section>
         <style>{`
             div#ladder {

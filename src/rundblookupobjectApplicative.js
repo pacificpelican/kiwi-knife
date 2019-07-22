@@ -23,20 +23,12 @@ const convertObj = require("object-array-converter");
         console.log("collection " + theParam + " exists");
       }
 
-    //  let retData = _collection.find();
-
-    //  let tuple = req.params.tuple;
-
       console.log("looking for tuple with locator " + tupleByLocator);
-      // console.log(_collection.data);
-      // let retData = _collection.findObject({
-      //   'debtor': 'JDC'
-      // });
 
       let retObject = {};
       let retData = _collection.find();
       console.log(retData);
-      //console.log(newData);
+     
       retData.forEach(function(el){
         console.log(el);
         console.log(el.invoiceLocator);
@@ -49,7 +41,6 @@ const convertObj = require("object-array-converter");
       let respObj = Object.assign({}, apiDataDB);
       let respArr = convertObj.toArray(respObj);
       
-    //  that.setState({ dbdata: respArr, dbdataArr: respArr })
       retArr = retObject;
     });
     return retArr;

@@ -20,7 +20,7 @@ export default class Accountsreceivableschart extends Component {
     let dbResult = checkDB(type, 'seisdb');
     console.log('ran checkDB');
     console.log(dbResult);
-    
+
 
     this.setState({ expeneseArray: dbResult.reverse() });
 
@@ -37,13 +37,13 @@ export default class Accountsreceivableschart extends Component {
         <Textframe />
         <div className="apple-picker-header">apple-picker _ A/R Data </div>
         <div id="data-container">
-        <div id="dataHeader" className="dataZone"><span className="accountrecievable-date" key="date-header">date</span><span className="accountrecievable--amount" key="amount-header">amount</span><span className="accountrecievable--description" key="accountrecievable--header">description</span><span className="accountrecievable--payee" key="payee-header">debtor</span><span className="accountrecievable--notes" key="notes-header">notes</span></div>
+          <div id="dataHeader" className="dataZone"><span className="accountrecievable-date" key="date-header">date</span><span className="accountrecievable--amount" key="amount-header">amount</span><span className="accountrecievable--description" key="accountrecievable--header">description</span><span className="accountrecievable--payee" key="payee-header">debtor</span><span className="accountrecievable--notes" key="notes-header">notes</span></div>
           {this.state.expeneseArray.map(function (interVal) {
             console.log("interVal.value.amount: " + interVal.value.amount);
             return <Accountsreceivablechartrow interVal={interVal} />
           })}
         </div>
-       
+
         <style global>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

@@ -26,7 +26,7 @@ export default class Revenue extends Component {
       "/api/1/getrevenue/org/org/limit/10000";
     let rev = this.state.revenueTotal;
     fetch(dest, {})
-      .then(function(response) {
+      .then(function (response) {
         if (response.ok) {
           console.log("response 2 ok");
           console.log(response.json);
@@ -39,29 +39,29 @@ export default class Revenue extends Component {
         throw new Error("Network did not respond.");
         return response.blob();
       })
-      .then(function(myReturn) {
+      .then(function (myReturn) {
         console.log(myReturn);
-        
+
         let innerObject;
         if (myReturn.length > 1) {
           innerObject = myReturn[0].value;
         }
-    
+
         console.log(innerObject);
 
         let milesArray = [];
 
-        myReturn.map(function(interVal) {
+        myReturn.map(function (interVal) {
           console.log(
             "interVal.value.amount: " + interVal.value.amount
           );
           milesArray.push(Number(interVal.value.amount));
           rev = Number(rev) + Number(interVal.value.amount);
-      
+
         });
-        
+
         that.setState({ revenueTotal: Number(rev) });
-        that.setState({ milesArray: milesArray});
+        that.setState({ milesArray: milesArray });
       });
   }
 

@@ -9,9 +9,7 @@ export default function deleteDataWildcard(
   newVal = "__"
 ) { //  the last 3 parameters can be null
   console.log(db, tuple, table);
-  // console.log("collection to update: " + table);
-  // let dbDirectory = __dirname + "/db/" + db + ".json";
-  // console.log("loki dir: " + dbDirectory);
+  
   const db2 = new loki("__dirname" + "/db/" + db + ".json", {
     env: 'BROWSER'
   });

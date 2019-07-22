@@ -34,18 +34,8 @@ export default class Prospector extends Component {
 
   handleSubmitExpense(event) {
     console.log('Receivable data: ' + this.state.amount + " date: " + this.state.amountdate + " description: " + this.state.desc + " payee: " + this.state.payee + " notes: " + this.state.notes);
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
+    
     event.preventDefault();
-
-    // _collection.insertOne({
-    //   prospect: ctx.params.payee,
-    //   date: ctx.params.paydate,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   expectedAmount: ctx.params.total,
-    //   org: ctx.params.org,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
 
     let dataObj = Object.assign({}, {
       expectedAmount: this.state.amount,
@@ -58,23 +48,6 @@ export default class Prospector extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{ ...dataObj }], 'prospects', 'seisdb');
-
-    // let dest = "/api/1/addprospect/amount/" + this.state.amount + "/date/" + this.state.amountdate + "/client/" + this.state.payee + "/description/" + this.state.desc + "/notes/" + this.state.notes + "/org/" + this.state.org;
-    // let that = this;
-
-    // fetch(dest, {method: 'post'})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   updateAmount(event) {
@@ -106,8 +79,6 @@ export default class Prospector extends Component {
   noop() {
     // do nothing
   }
-
-  UNSAFE_componentWillMount() { }
 
   componentDidMount() {
     let that = this;

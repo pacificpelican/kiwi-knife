@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Expenser from "./expenser";
 
 export default class Expenseform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

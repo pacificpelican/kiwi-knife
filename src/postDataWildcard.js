@@ -11,9 +11,6 @@ export default function postDataWildcard(
 
   console.log(db, tuple, table);
   console.log("collection to update: " + table);
-  // let dbDirectory = __dirname + "/db/" + db + ".json";
-  // console.log("loki dir: " + dbDirectory);
-  // let db23 = new loki(dbDirectory);
 
   const db2 = new loki("__dirname" + "/db/" + db + ".json", {
     env: 'BROWSER'
@@ -34,7 +31,6 @@ export default function postDataWildcard(
     }
     console.log(_collection);
 
-    //  console.log(objval);
     let objkeyString = objkey.toString();
     let objvalString = objval.toString();
 
@@ -56,9 +52,6 @@ export default function postDataWildcard(
     if ((typeof record === 'undefined') || (record === null)) {
       console.log('attempting to match based on locator only')
       record = _collection.findObject({'locator':tuple.toString()});
-    //  record = _collection.findOne({ locator: { $aeq: tuple } });
-    // record = _collection.findObject({ amount: "66" });
-    //  record = _collection.find({'locator': { '$regex' : /`${locator}`/ }});
     }
 
     console.log(record);

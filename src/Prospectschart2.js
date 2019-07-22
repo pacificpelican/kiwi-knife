@@ -9,4 +9,4 @@ let theObject = `prospects`;
 
 let dest = "/api/1/getdbdata/db/accountsdb/object/" + theObject;
 
-export default withChart(0,0,dest,theObject);
+export default withChart(0, 0, dest, theObject);

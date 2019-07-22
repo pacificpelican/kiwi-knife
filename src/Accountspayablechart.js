@@ -16,11 +16,11 @@ export default class Accountspayablechart extends Component {
     this.doLookup = this.doLookup.bind(this);
   }
 
-  doLookup(type= "payables") {
+  doLookup(type = "payables") {
     let dbResult = checkDB(type, 'seisdb');
     console.log('ran checkDB');
     console.log(dbResult);
-    
+
 
     this.setState({ expeneseArray: dbResult.reverse() });
 
@@ -37,13 +37,13 @@ export default class Accountspayablechart extends Component {
         <Textframe />
         <div className="apple-picker-header">apple-picker _ A/P Data </div>
         <div id="data-container">
-        <div id="dataHeader" className="dataZone"><span className="expense-date" key="date-header">date</span><span className="expense-amount" key="amount-header">amount</span><span className="expense-description" key="description-header">description</span><span className="expense-payee" key="payee-header">creditor</span><span className="expense-notes" key="notes-header">notes</span></div>
+          <div id="dataHeader" className="dataZone"><span className="expense-date" key="date-header">date</span><span className="expense-amount" key="amount-header">amount</span><span className="expense-description" key="description-header">description</span><span className="expense-payee" key="payee-header">creditor</span><span className="expense-notes" key="notes-header">notes</span></div>
           {this.state.expeneseArray.map(function (interVal) {
             console.log("interVal.value.amount: " + interVal.value.amount);
             return <Accountspayablechartrow interVal={interVal} />
           })}
         </div>
-       
+
         <style global>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

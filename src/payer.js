@@ -39,16 +39,6 @@ export default class Payer extends Component {
     //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
     event.preventDefault();
 
-    // _collection.insertOne({
-    //   amount: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   creditor: ctx.params.payee,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   org: ctx.params.org,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
-
     let dataObj = Object.assign({}, {
       amount: this.state.amount,
       date: this.state.amountdate,
@@ -59,23 +49,7 @@ export default class Payer extends Component {
       locator: Math.floor(Math.random() * locatorScale + 1)
     }); //  0 value
 
-    saveobjecttodatabaseshallow([{...dataObj}], 'payables', 'seisdb');
-
-    // let dest = "/api/1/addpayable/amount/" + this.state.amount + "/date/" + this.state.amountdate + "/payee/" + this.state.payee + "/description/" + this.state.desc + "/notes/" + this.state.notes + "/org/" + this.state.org;
-    // let that = this;
-
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
+    saveobjecttodatabaseshallow([{ ...dataObj }], 'payables', 'seisdb');
   }
 
   updateAmount(event) {
@@ -107,12 +81,9 @@ export default class Payer extends Component {
     this.setState({ org: getDOMtext() });
   }
 
-
   noop() {
     // do nothing
   }
-
-  UNSAFE_componentWillMount() { }
 
   componentDidMount() {
     let that = this;

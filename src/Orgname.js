@@ -6,12 +6,6 @@ import React, { Component } from "react";
 export default class Orgname extends Component {
   state = { Ok: true, orgName: 'The Company' };
 
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() { }
-
   componentDidMount() {
     if (!localStorage.getItem('org')) {
       //org = 'The Company';

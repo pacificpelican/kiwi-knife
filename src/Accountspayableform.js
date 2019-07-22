@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Payer from "./payer";
 
 export default class Accountspayableform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

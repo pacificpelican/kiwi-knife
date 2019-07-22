@@ -25,12 +25,6 @@ function App() {
         <Delete path="Delete" />
         <Delete path="Delete/:tuple/:val/:store/:table/:objprop" />
         <Settings path="Settings" />
-        {/* <Edit path="Edit" /> 
-        <Edit path="edit">     //  "/dashboard"
-          <Edit path=":tupleId"/>     //  "/dashboard/:reportId"
-          <Invoices path="invoices"/>    //  "/dashboard/invoices"
-          <Team path="team"/>            //  "/dashboard/team" 
-        </Edit> */}
       </Router>
       <style global>{`
          

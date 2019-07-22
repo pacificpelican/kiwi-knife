@@ -23,22 +23,17 @@ const convertObj = require("object-array-converter");
         console.log("collection " + theParam + " exists");
       }
 
-    //  let retData = _collection.find();
-
-    //  let tuple = req.params.tuple;
-
       let retData = _collection.findObject({
         invoiceLocator: Number(tupleByLocator)
       });
 
       console.log(retData);
-      //console.log(newData);
+
       apiDataDB = retData;
 
       let respObj = Object.assign({}, apiDataDB);
       let respArr = convertObj.toArray(respObj);
       
-    //  that.setState({ dbdata: respArr, dbdataArr: respArr })
       retArr = respArr;
     });
     return retArr;

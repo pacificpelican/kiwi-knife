@@ -12,9 +12,7 @@ export default class Invoiceformform extends Component {
     super();
   }
 
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
+  componentDidMount() { }
 
   render() {
     return (

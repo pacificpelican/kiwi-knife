@@ -17,10 +17,10 @@ const defaultDate = convertDate();
 
 const locatorScale = 10000000;
 
-const getDOMtext = function(inpSel="span#orgName") {
+const getDOMtext = function (inpSel = "span#orgName") {
   let elem = document.querySelector(inpSel);
   let dataset = elem.textContent;
-  
+
   return dataset;
 }
 
@@ -63,26 +63,14 @@ export default class Timer extends Component {
   handleSubmitMilage(event) {
     console.log(
       "Time sheet data: " +
-        this.state.amount +
-        " date: " +
-        this.state.amountdate +
-        " description: " +
-        this.state.desc
+      this.state.amount +
+      " date: " +
+      this.state.amountdate +
+      " description: " +
+      this.state.desc
     );
 
     event.preventDefault();
-
-    // _collection.insertOne({
-    //   timeWorked: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   stakeholder: ctx.params.dest,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   rate: ctx.params.rate,
-    //   org: ctx.params.org,
-    //   clientID: ctx.params.clientid,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
 
     let dataObj = Object.assign({}, {
       date: this.state.amountdate,
@@ -96,60 +84,12 @@ export default class Timer extends Component {
       locator: Math.floor(Math.random() * locatorScale + 1)
     }); //  0 value
 
-    saveobjecttodatabaseshallow([{...dataObj}], 'timesheet', 'seisdb');
-
-    // let dest =
-    //   "/api/1/addtime/amount/" +
-    //   this.state.amount +
-    //   "/date/" +
-    //   this.state.amountdate +
-    //   "/client/" +
-    //   this.state.emb +
-    //   "/description/" +
-    //   this.state.desc +
-    //   "/notes/" +
-    //   this.state.dest +
-    //   "/org/" +
-    //   this.state.org +
-    //   "/rate/" +
-    //   this.state.rate +
-    //   "/clientid/" +
-    //   this.state.prospect;
-    // let that = this;
+    saveobjecttodatabaseshallow([{ ...dataObj }], 'timesheet', 'seisdb');
 
     console.log("amount: " + this.state.amount);
     console.log("rate: " + this.state.rate);
 
     let total = Number(Number(this.state.amount) * Number(this.state.rate));
-
-    // fetch(dest, {})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-
-        // let dest2 =
-        //   "/api/1/addreceivable/amount/" +
-        //   total +
-        //   "/date/" +
-        //   that.state.amountdate +
-        //   "/payee/" +
-        //   that.state.emb +
-        //   "/description/" +
-        //   that.state.desc +
-        //   "/notes/" +
-        //   that.state.dest +
-        //   "/org/" +
-        //   that.state.org +
-        //   "/client/" +
-        //   that.state.prospect;
-    //     //    /api/1/addreceivable/amount/:total/date/:paydate/payee/:payee/description/:desc/notes/:notes/org/:org
 
     let dataObj_2 = Object.assign({}, {
       amount: total,
@@ -162,23 +102,11 @@ export default class Timer extends Component {
       locator: Math.floor(Math.random() * locatorScale + 1)
     }); //  0 value
 
-        console.log("shouldAR is " + this.state.shouldAR);
-        if (this.state.shouldAR === true) {
-          console.log("SAVING A/R");
-          saveobjecttodatabaseshallow([{...dataObj_2}], 'receivables', 'seisdb');
-          // fetch(dest2, {})
-          //   .then(function(response) {
-          //     if (response.ok) {
-          //       console.log("response ok");
-          //       return response.json();
-          //     }
-          //     throw new Error("Network did not respond.");
-          //     return response.blob();
-          //   })
-          //   .then(function(myReturn) {
-          //     console.log(myReturn);
-          //   });
-        }
+    console.log("shouldAR is " + this.state.shouldAR);
+    if (this.state.shouldAR === true) {
+      console.log("SAVING A/R");
+      saveobjecttodatabaseshallow([{ ...dataObj_2 }], 'receivables', 'seisdb');
+    }
 
   }
   updateAmount(event) {
@@ -244,13 +172,10 @@ export default class Timer extends Component {
     elem.textContent = `done`;
   }
 
-  UNSAFE_componentWillMount() {}
-
-  doLookup(type= "clients") {
+  doLookup(type = "clients") {
     let dbResult = checkDB(type, 'seisdb');
     console.log('ran checkDB');
     console.log(dbResult);
-    
 
     this.setState({ prospectsArray: dbResult.reverse() });
 
@@ -260,27 +185,6 @@ export default class Timer extends Component {
   componentDidMount() {
     this.doLookup();
     this.setState({ org: getDOMtext() });
-    // let that = this;
-    // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ prospectsArray: myReturn });
-    //     
-    //   });
   }
 
   render() {
@@ -372,20 +276,20 @@ export default class Timer extends Component {
               <section className="expense-form" id="dropdown">
                 <span className="input-span">
                   Client:</span>
-                  <select value={this.state.prospect} onChange={this.updateNOW}>
-                    <option value={null}>none</option>
-                    {this.state.prospectsArray.map(function(interVal) {
-                      console.log(
-                        "interVal.value[0].client: " + interVal.value[0].client
-                      );
-                      return (
-                        <option value={interVal.value[0].locator}>
-                          {interVal.value[0].client} {interVal.value[0].date}
-                        </option>
-                      );
-                    })}
-                  </select>
-                
+                <select value={this.state.prospect} onChange={this.updateNOW}>
+                  <option value={null}>none</option>
+                  {this.state.prospectsArray.map(function (interVal) {
+                    console.log(
+                      "interVal.value[0].client: " + interVal.value[0].client
+                    );
+                    return (
+                      <option value={interVal.value[0].locator}>
+                        {interVal.value[0].client} {interVal.value[0].date}
+                      </option>
+                    );
+                  })}
+                </select>
+
               </section>
               <section className="milage-form">
                 <span className="input-span" />

@@ -7,4 +7,4 @@ import withChart from "./withChart";
 
 let dest = "/api/1/getdbdata/db/accountsdb/object/payables";
 
-export default withChart(0,0,dest,`payables`);
+export default withChart(0, 0, dest, `payables`);

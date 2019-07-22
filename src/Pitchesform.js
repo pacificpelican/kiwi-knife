@@ -8,14 +8,6 @@ import Pitcher from "./pitcher";
 export default class Pitchesform extends Component {
   state = { Ok: true };
 
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

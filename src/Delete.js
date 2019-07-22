@@ -58,25 +58,10 @@ class Delete extends Component {
     );
 
     console.log("dest: " + dest);
-
-    // fetch(dest, {method: 'post'})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     else {
-    //       throw new Error(response.Error);
-    //     }
-    // })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    // });
   }
 
   componentDidMount(props) {
-    // const {router} = this.props;
-    // this.setState({userObjectAsk : router.query.val});
+  
   }
 
   goBack() {
@@ -84,7 +69,6 @@ class Delete extends Component {
   }
 
   render(props) {
-  //  const {router} = this.props;
     const tuple = this.props.tuple;
     let store = this.props.store;
     let table = this.props.table;

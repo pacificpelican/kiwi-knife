@@ -38,9 +38,6 @@ export default function saveobjecttodatabaseshallow (
 
         console.log("about to add tuple");
         console.log(newData);
-        // let serverObject = JSON.parse(newData);
-        // //  serverObject = JSON.parse(serverObject);
-        // console.log(serverObject);
 
         let dbObject = Object.assign(newData[0], {
           locator: Math.floor(Math.random() * locatorScale + 1),

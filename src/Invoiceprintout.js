@@ -25,37 +25,10 @@ export default class Invoicechart extends Component {
     let dbResult = checkDBsingle(type, 'seisdb', tuple);
     console.log('ran checkDBsingle');
     console.log(dbResult);
-    
 
     this.setState({ exArray: dbResult });
 
     return dbResult;
-
-    
-
-
-    // let that = this;
-    // let dest = "/api/1/getinvoice/org/anyorg/locator/" + this.state.invoicetrackerID;
-    // console.log("about to fetch:");
-    // console.log(dest);
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ exArray: myReturn });
-    //   });
   }
 
   componentDidMount(props) {

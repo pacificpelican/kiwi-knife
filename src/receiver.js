@@ -86,37 +86,6 @@ export default class Receiver extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{...dataObj}], 'receivables', 'seisdb');
-
-    // let dest =
-    //   "/api/1/addreceivable/amount/" +
-    //   this.state.amount +
-    //   "/date/" +
-    //   this.state.amountdate +
-    //   "/payee/" +
-    //   this.state.payee +
-    //   "/description/" +
-    //   this.state.desc +
-    //   "/notes/" +
-    //   this.state.notes +
-    //   "/org/" +
-    //   this.state.org +
-    //   "/client/" +
-    //   this.state.prospect;
-    // let that = this;
-
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   updateAmount(event) {
@@ -163,8 +132,6 @@ export default class Receiver extends Component {
 
     return dbResult;
   }
-
-  UNSAFE_componentWillMount() { }
 
   componentDidMount() {
     this.doLookup();

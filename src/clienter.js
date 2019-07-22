@@ -138,32 +138,9 @@ export default class Clienter extends Component {
     return dbResult;
   }
 
-  UNSAFE_componentWillMount() {}
-
   componentDidMount() {
     this.doLookup();
     this.setState({ org: getDOMtext() });
-    // let that = this;
-    // let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ prospectsArray: myReturn });
-    //     
-    //   });
   }
 
   render() {
@@ -236,7 +213,6 @@ export default class Clienter extends Component {
                   })}
                 </select>
               </section>
-              {/* <section className="expense-form" id="org"><span className="input-span">Org: </span><input type="radio" id="radioButton-roundTrip" /></section> */}
               <section className="expense-form">
                 <span className="input-span" />
                 <input

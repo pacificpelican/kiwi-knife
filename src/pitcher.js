@@ -118,23 +118,9 @@ export default class Pitcher extends Component {
     return dbResult;
   }
 
-  UNSAFE_componentWillMount() { }
-
   componentDidMount() {
 
     this.doLookup();
-
-    // _collection.insertOne({
-    //   audience: ctx.params.payee,
-    //   date: ctx.params.paydate,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   companyMarketCap: ctx.params.total,
-    //   org: ctx.params.org,
-    //   prospectID: ctx.params.pid,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
-
 
     let that = this;
     let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";

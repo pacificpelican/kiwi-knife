@@ -25,27 +25,6 @@ export default class Mileschart extends Component {
     this.setState({ expeneseArray: dbResult.reverse() });
 
     return dbResult;
-
-    // let that = this;
-    // let dest = "http://localhost:3005/api/1/getmiles/org/lovebirdsconsulting/limit/10";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ expeneseArray: myReturn.reverse() });
-    //   });
   }
 
   componentDidMount() {

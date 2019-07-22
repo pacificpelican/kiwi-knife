@@ -6,16 +6,6 @@ import React, { Component } from "react";
 import Receiver from "./receiver";
 
 export default class Accountsreceivableform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  UNSAFE_componentWillMount() {}
-
-  componentDidMount() {}
-
   render() {
     return (
       <div id="basicComponentDiv">

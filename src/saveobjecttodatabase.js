@@ -39,9 +39,7 @@ export default function(
         console.log("about to add tuple");
         console.log(newData);
         let serverObject = JSON.parse(newData);
-        // //  serverObject = JSON.parse(serverObject);
-        // console.log(serverObject);
-
+       
         let dbObject = Object.assign(serverObject, {
           locator: Math.floor(Math.random() * locatorScale + 1),
           created_at_time: Date.now()
