@@ -20,10 +20,10 @@ export default class Textframe extends Component {
           <li><p id="sym">🥝🔪</p></li>
           <li id="homelink"><Homelink /></li>
           <li id="file-link"><a onClick={this.reloadOnce} href="#">Refresh()</a></li>
-          <li id="file-link"><Link href="/Simplewrite"><a>Create</a></Link></li>
-          <li id="file-link"><Link href="/Simpleread"><a>View</a></Link></li>
+          <li id="file-link"><a href="/Objectbrowser">Objectbrowser</a></li>
+          <li id="file-link"><a href="/Desk">Desk</a></li>
+          <li id="file-link"><Link href="/Spiral"><a>Spiral</a></Link></li>
           <li id="file-link"><Link href="/Settings"><a>Settings</a></Link></li>
-          <li id="file-link"><Link href="/help"><a>Help</a></Link></li>
         </ul>
         <section id="content-section">
         

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
 
+import "./App.css";
+
 import Objectbrowser from "./Objectbrowser";
 import Spiral from "./Spiral";
 import Desk from "./Desk";

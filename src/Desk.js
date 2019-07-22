@@ -218,6 +218,28 @@ class Desk extends Component {
           span#db-label {
             font-family: Courier, sans-serif;
           }
+          span.valSheetRow {
+            background-color: lightgray;
+            margin-top: 12px;
+            margin-right: 10px;
+            margin-bottom: 0.6rem;
+            line-height: 3.8;
+            padding-left: calc(3px + 1vw);
+            padding-right: calc(1px + 1vw);
+            padding-top: calc(1px + 1.8vw);
+            padding-bottom: calc(16px + 0.6vw);
+          }
+          span.valHeaderRow {
+            background-color: lightgreen;
+            margin-top: 12px;
+            margin-right: 10px;
+            margin-bottom: 0.6rem;
+            line-height: 3.8;
+            padding-left: calc(3px + 1vw);
+            padding-right: calc(1px + 1vw);
+            padding-top: calc(1px + 1.8vw);
+            padding-bottom: calc(16px + 0.6vw);
+          }
         `}</style>
       </div>
     );
