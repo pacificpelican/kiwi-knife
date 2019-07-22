@@ -1,7 +1,7 @@
 {
   "name": "kiwi-knife",
-  "version": "0.8.7",
-  "description": "accounting app",
+  "version": "0.8.8",
+  "description": "accounting app | aka Quarter",
   "author": "Dan McKeown <d@sf3am.com",
   "license": "ISC",
   "homepage": "./",
