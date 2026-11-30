@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320" role="img" aria-labelledby="title">
+  <title id="title">Kiwi Knife logo: a kiwi bird</title>
+  <circle cx="200" cy="160" r="150" fill="#e6f0c2" stroke="#6b8e23" stroke-width="6"/>
+  <circle cx="200" cy="160" r="128" fill="none" stroke="#9bbf3c" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+
+  <!-- legs and feet -->
+  <g stroke="#c98a3b" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M200 238 L196 268 M196 268 L176 274 M196 268 L196 280 M196 268 L214 276"/>
+    <path d="M238 236 L240 266 M240 266 L220 274 M240 266 L242 280 M240 266 L258 274"/>
+  </g>
+
+  <!-- body -->
+  <path d="M112 128 C150 86 262 82 304 140 C342 194 296 246 214 248 C150 250 108 214 104 168 Z" fill="#8a5a36"/>
+  <!-- feather texture -->
+  <g fill="none" stroke="#b07a4d" stroke-width="4" stroke-linecap="round">
+    <path d="M160 120 Q180 108 204 118"/>
+    <path d="M218 112 Q240 102 262 116"/>
+    <path d="M140 156 Q166 142 192 154"/>
+    <path d="M204 146 Q230 134 256 148"/>
+    <path d="M268 152 Q288 148 298 164"/>
+    <path d="M150 192 Q178 178 206 190"/>
+    <path d="M216 184 Q244 172 272 186"/>
+    <path d="M172 224 Q200 212 228 224"/>
+    <path d="M240 218 Q262 210 280 222"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="102" cy="142" r="30" fill="#7a4d2c"/>
+  <!-- long beak -->
+  <path d="M80 136 Q42 158 10 212 Q50 176 82 158 Z" fill="#e8c27a" stroke="#b58a3a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="22" cy="198" r="2.5" fill="#8a5a1f"/>
+  <!-- whiskers -->
+  <g stroke="#3b2414" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M86 150 Q70 142 58 144"/>
+    <path d="M86 156 Q70 158 60 164"/>
+  </g>
+  <!-- eye -->
+  <circle cx="98" cy="134" r="5.5" fill="#1d1209"/>
+  <circle cx="99.8" cy="132.2" r="1.8" fill="#fff"/>
+</svg>
